@@ -88,6 +88,9 @@ export default function Hero({ projectIcons = [] }: HeroProps) {
               <Link href="#projects" className={styles.primaryBtn}>
                 Browse apps
               </Link>
+              <Link href="/tools" className={styles.secondaryBtn}>
+                Free Web Tools
+              </Link>
               <a
                 href={SITE.appStoreUrl}
                 target="_blank"

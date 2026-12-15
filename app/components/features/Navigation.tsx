@@ -6,9 +6,10 @@ import { SITE } from '@/app/lib/site';
 import styles from './Navigation.module.css';
 
 const NAV_LINKS = [
-  { href: '#projects', label: 'Apps' },
-  { href: '#about', label: 'About' },
-  { href: '#contact', label: 'Contact' },
+  { href: '/#projects', label: 'Apps' },
+  { href: '/tools', label: 'Tools' },
+  { href: '/#about', label: 'About' },
+  { href: '/#contact', label: 'Contact' },
 ] as const;
 
 export default function Navigation() {

@@ -1,0 +1,34 @@
+# CDev — Independent Mobile & macOS Apps
+
+> CDev (founded by Chuong Le) builds privacy-first utilities, AI-powered tools, language learning apps, and creative mobile/macOS products with 1.1M+ Google Play downloads, 23 App Store apps, and 14 Google Play apps.
+
+- Website: https://chuongle.dev
+- Free Web Tools: https://chuongle.dev/tools
+- App Store Developer: https://apps.apple.com/us/developer/chuong-le/id1602451499
+- Google Play Developer: https://play.google.com/store/apps/dev?id=6296625987520320887
+- Contact: chuongdev97@gmail.com
+
+## Free Privacy-First Web Tools (100% Client-Side, Zero Uploads)
+
+- [Subscription Receipt & Burn Calculator](https://chuongle.dev/tools#receipt): Calculate monthly, yearly, and 5-year subscription spend without bank linking and export a thermal receipt PNG. Companion to Subkit.
+- [Blur & Redact Screenshot Tool](https://chuongle.dev/tools#redact): Paste or drop screenshots and blur or blackout sensitive text locally in the browser. Companion to MaskShot and ShotX.
+- [LED Scrolling Banner](https://chuongle.dev/tools#led): Fullscreen glowing LED marquee sign for concerts, events, and airport pickups. Companion to LED Board.
+- [Secret Slang & Cipher Converter](https://chuongle.dev/tools#slang): Encode and decode 2004 teencode, Morse code, and passphrase-locked ciphers. Companion to Morsey.
+- [Lucky Spin Wheel](https://chuongle.dev/tools#wheel): Interactive browser decision wheel for parties, meals, and team raffles. Companion to Lucky Wheel.
+
+## Featured Apps
+
+- [Subkit](https://chuongle.dev/apps/subkit): Manual-entry, privacy-first subscription tracker with zero bank linking.
+- [MaskShot](https://chuongle.dev/apps/maskshot): On-device screenshot redaction that hides sensitive text without cloud uploads.
+- [ShotX](https://chuongle.dev/apps/shotx): Pocket screenshot studio for redaction, device mockups, and scrolling capture stitching.
+- [Metro Habit Tracker](https://chuongle.dev/apps/metro-habit): Distraction-free habit tracker inspired by Windows Phone Metro UI with live tiles and focus timers.
+- [Morsey](https://chuongle.dev/apps/morsey): Custom secret slang, teencode, and phrase-locked message encoder.
+- [LED Board](https://chuongle.dev/apps/led-board): Customizable LED scrolling display for iOS and Android.
+- [Lucky Wheel](https://chuongle.dev/apps/lucky-wheel): Fair, fun spin-wheel for parties and everyday decisions.
+- [Polaris](https://chuongle.dev/apps/polaris): Native macOS App Store Optimization (ASO) app for keyword research, rank tracking, and competitor intelligence.
+- [HanLingo](https://chuongle.dev/apps/hanlingo): Conversational Mandarin and business Chinese learning through classic stories and slow audio.
+- [PumBaby](https://chuongle.dev/apps/pumbaby): Local-first, one-handed baby feeding, sleep, and diaper tracker.
+- [Pillary](https://chuongle.dev/apps/pillary): Medication schedule and adherence tracker.
+- [Score Counter](https://chuongle.dev/apps/score-counter): Game and board-game score tracker.
+- [AI Caption](https://chuongle.dev/apps/ai-caption): Gemini AI-powered social media photo caption generator.
+- [Daily Quote](https://chuongle.dev/apps/daily-quote): Daily motivation and spiritual quotes.

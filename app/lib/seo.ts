@@ -165,3 +165,122 @@ export function buildHomeJsonLd(projects: Project[]): Record<string, unknown>[] 
     },
   ];
 }
+
+export interface ToolFaqItem {
+  question: string;
+  answer: string;
+}
+
+export function buildToolsJsonLd(faqs: ToolFaqItem[]): Record<string, unknown>[] {
+  const tools = [
+    {
+      name: 'Subscription Receipt & Burn Calculator',
+      url: absoluteUrl('/tools#receipt'),
+      description:
+        'Calculate monthly, yearly, and 5-year recurring subscription costs and export a shareable thermal receipt PNG without bank linking.',
+      category: 'FinanceApplication',
+    },
+    {
+      name: 'Blur & Redact Screenshot Tool',
+      url: absoluteUrl('/tools#redact'),
+      description:
+        'Blur or blackout sensitive text, emails, and API keys in screenshots 100% locally in your browser with zero server uploads.',
+      category: 'UtilitiesApplication',
+    },
+    {
+      name: 'LED Scrolling Banner',
+      url: absoluteUrl('/tools#led'),
+      description:
+        'Turn any phone, tablet, or laptop screen into a fullscreen glowing LED marquee sign for concerts, events, and pickups.',
+      category: 'UtilitiesApplication',
+    },
+    {
+      name: 'Secret Slang & Cipher Converter',
+      url: absoluteUrl('/tools#slang'),
+      description:
+        'Convert plain text into 2004 teencode, Morse code, or passphrase-locked ciphers directly in your browser.',
+      category: 'UtilitiesApplication',
+    },
+    {
+      name: 'Lucky Spin Wheel',
+      url: absoluteUrl('/tools#wheel'),
+      description:
+        'Customizable browser decision wheel for party games, lunch picks, and team raffles.',
+      category: 'GameApplication',
+    },
+  ];
+
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE.name,
+        item: SITE.url,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Free Web Tools',
+        item: absoluteUrl('/tools'),
+      },
+    ],
+  };
+
+  const webPage = {
+    '@type': 'CollectionPage',
+    '@id': `${absoluteUrl('/tools')}#webpage`,
+    url: absoluteUrl('/tools'),
+    name: `Free Privacy-First Web Tools · ${SITE.name}`,
+    description:
+      'Five free on-device browser tools by CDev: Subscription Receipt, Blur Screenshot, LED Banner, Secret Slang, and Lucky Spin Wheel.',
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    publisher: { '@id': `${SITE.url}/#organization` },
+    inLanguage: 'en',
+  };
+
+  const toolList = {
+    '@type': 'ItemList',
+    name: 'CDev Free Privacy-First Web Tools',
+    numberOfItems: tools.length,
+    itemListElement: tools.map((tool, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'WebApplication',
+        name: tool.name,
+        url: tool.url,
+        description: tool.description,
+        applicationCategory: tool.category,
+        operatingSystem: 'Any (Web Browser)',
+        browserRequirements: 'Requires HTML5 Canvas and JavaScript',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        author: { '@id': `${SITE.url}/#organization` },
+      },
+    })),
+  };
+
+  const faqPage = {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@graph': [webPage, breadcrumb, toolList, faqPage],
+    },
+  ];
+}
