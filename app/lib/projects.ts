@@ -16,6 +16,7 @@ const PROJECT_DISPLAY_ORDER: string[] = [
   'hanlingo',
   'shotx',
   'polaris',
+  'pouch',
 ];
 
 const SPOTLIGHT_COUNT = 2;

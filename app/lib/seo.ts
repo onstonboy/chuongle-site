@@ -208,6 +208,76 @@ export function buildToolsJsonLd(faqs: ToolFaqItem[]): Record<string, unknown>[]
         'Customizable browser decision wheel for party games, lunch picks, and team raffles.',
       category: 'GameApplication',
     },
+    {
+      name: 'Metro Focus Timer & Habit Tiles',
+      url: absoluteUrl('/tools#habit'),
+      description:
+        'Distraction-free focus timer with a 28-day interactive habit tile matrix.',
+      category: 'ProductivityApplication',
+    },
+    {
+      name: 'Live Game Scoreboard',
+      url: absoluteUrl('/tools#score'),
+      description:
+        'Multi-player scoreboard for board games, card nights, and casual matches.',
+      category: 'GameApplication',
+    },
+    {
+      name: 'Daily Quote Card Studio',
+      url: absoluteUrl('/tools#quote'),
+      description:
+        'Generate and download 1080x1080 social quote cards in your browser.',
+      category: 'DesignApplication',
+    },
+    {
+      name: 'Lucky Card Draw',
+      url: absoluteUrl('/tools#card'),
+      description:
+        'Interactive mystery card draw for daily fortunes and party icebreakers.',
+      category: 'GameApplication',
+    },
+    {
+      name: 'Mandarin Story Flashcards (HanLingo)',
+      url: absoluteUrl('/tools#hanlingo'),
+      description:
+        'Practice Mandarin phrases and classic quotes with slow-speed pronunciation.',
+      category: 'EducationalApplication',
+    },
+    {
+      name: '2-Second Baby Feed & Nap Timer',
+      url: absoluteUrl('/tools#baby'),
+      description:
+        'One-handed feeding and nap timer for parents right in the browser.',
+      category: 'HealthApplication',
+    },
+    {
+      name: 'Daily Dose Checklist',
+      url: absoluteUrl('/tools#pill'),
+      description:
+        'Single-day medication and vitamin checklist with live adherence percentage.',
+      category: 'HealthApplication',
+    },
+    {
+      name: 'Social Caption & Hashtag Styler',
+      url: absoluteUrl('/tools#caption'),
+      description:
+        'Generate mood-matched social captions and hashtag packs.',
+      category: 'SocialNetworkingApplication',
+    },
+    {
+      name: 'App Store Metadata & Keyword Checker',
+      url: absoluteUrl('/tools#aso'),
+      description:
+        'Lint iOS App Store title, subtitle, and keyword field character limits and duplicates.',
+      category: 'DeveloperApplication',
+    },
+    {
+      name: 'Media Link & Format Inspector',
+      url: absoluteUrl('/tools#pouch'),
+      description:
+        'Inspect public media URLs and preview desktop extraction formats for Pouch on macOS.',
+      category: 'UtilitiesApplication',
+    },
   ];
 
   const breadcrumb = {

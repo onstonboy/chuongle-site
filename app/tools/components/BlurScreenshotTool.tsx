@@ -288,8 +288,8 @@ export default function BlurScreenshotTool({ app }: { app: PromoApp }) {
 
       <AppPromoBanner
         app={app}
-        pitch="Auto-detect & hide sensitive text, emails, and faces in 1 tap from your iPhone or Android share sheet."
-        perks={['Auto OCR Detection', 'Face Blur', 'Share Sheet']}
+        pitch="Redact sensitive data, wrap screenshots in real device frames, and stitch scrolling captures in ShotX."
+        perks={['Device Mockups', 'Scroll Stitch', 'Auto Blur']}
       />
     </div>
   );

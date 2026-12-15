@@ -11,10 +11,20 @@
 ## Free Privacy-First Web Tools (100% Client-Side, Zero Uploads)
 
 - [Subscription Receipt & Burn Calculator](https://chuongle.dev/tools#receipt): Calculate monthly, yearly, and 5-year subscription spend without bank linking and export a thermal receipt PNG. Companion to Subkit.
-- [Blur & Redact Screenshot Tool](https://chuongle.dev/tools#redact): Paste or drop screenshots and blur or blackout sensitive text locally in the browser. Companion to MaskShot and ShotX.
+- [Blur & Redact Screenshot Tool](https://chuongle.dev/tools#redact): Paste or drop screenshots and blur or blackout sensitive text locally in the browser. Companion to ShotX.
 - [LED Scrolling Banner](https://chuongle.dev/tools#led): Fullscreen glowing LED marquee sign for concerts, events, and airport pickups. Companion to LED Board.
 - [Secret Slang & Cipher Converter](https://chuongle.dev/tools#slang): Encode and decode 2004 teencode, Morse code, and passphrase-locked ciphers. Companion to Morsey.
 - [Lucky Spin Wheel](https://chuongle.dev/tools#wheel): Interactive browser decision wheel for parties, meals, and team raffles. Companion to Lucky Wheel.
+- [Metro Focus Timer & Habit Tiles](https://chuongle.dev/tools#habit): Focus timer and 28-day habit tile matrix. Companion to Metro Habit Tracker.
+- [Live Game Scoreboard](https://chuongle.dev/tools#score): 2–4 player live scoreboard. Companion to Score Counter.
+- [Daily Quote Card Studio](https://chuongle.dev/tools#quote): 1080×1080 social quote card PNG generator. Companion to Daily Quote.
+- [Lucky Card Draw](https://chuongle.dev/tools#card): Mystery fortune & party prompt card draw. Companion to Lucky Card.
+- [Mandarin Story Flashcards](https://chuongle.dev/tools#hanlingo): Mandarin flashcards with slow-speed audio. Companion to HanLingo.
+- [Baby Feed & Nap Timer](https://chuongle.dev/tools#baby): One-handed feeding and nap timer. Companion to PumBaby.
+- [Daily Dose Checklist](https://chuongle.dev/tools#pill): Daily medication check-in with adherence percentage. Companion to Pillary.
+- [Social Caption & Hashtag Styler](https://chuongle.dev/tools#caption): Mood-matched social captions and hashtags. Companion to AI Caption.
+- [App Store Metadata & Keyword Checker](https://chuongle.dev/tools#aso): iOS App Store character limit and duplicate keyword linter. Companion to Polaris.
+- [Media Link & Format Inspector](https://chuongle.dev/tools#pouch): Public media link inspector for Pouch on macOS.
 
 ## Featured Apps
 
@@ -26,6 +36,7 @@
 - [LED Board](https://chuongle.dev/apps/led-board): Customizable LED scrolling display for iOS and Android.
 - [Lucky Wheel](https://chuongle.dev/apps/lucky-wheel): Fair, fun spin-wheel for parties and everyday decisions.
 - [Polaris](https://chuongle.dev/apps/polaris): Native macOS App Store Optimization (ASO) app for keyword research, rank tracking, and competitor intelligence.
+- [Pouch](https://chuongle.dev/apps/pouch): macOS app for saving videos and photos from supported public links with an on-device library, quality picker, audio extraction, and trim/compress tools.
 - [HanLingo](https://chuongle.dev/apps/hanlingo): Conversational Mandarin and business Chinese learning through classic stories and slow audio.
 - [PumBaby](https://chuongle.dev/apps/pumbaby): Local-first, one-handed baby feeding, sleep, and diaper tracker.
 - [Pillary](https://chuongle.dev/apps/pillary): Medication schedule and adherence tracker.

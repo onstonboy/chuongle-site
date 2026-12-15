@@ -737,6 +737,209 @@
   line-height: 1.65;
 }
 
+/* Metro Habit */
+.metroClock {
+  font-size: 3.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+  margin: 0.75rem 0;
+  color: #FAFAFA;
+}
+
+.metroGrid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+}
+
+.metroTile {
+  aspect-ratio: 1;
+  border-radius: 6px;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(39, 39, 42, 0.7);
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.metroTile:hover {
+  transform: scale(1.06);
+  border-color: var(--color-accent);
+}
+
+.metroTileActive {
+  background: var(--color-primary);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 14px rgba(99, 102, 241, 0.35);
+}
+
+/* Scoreboard */
+.scoreGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.scoreCard {
+  background: rgba(9, 9, 11, 0.75);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-md);
+  text-align: center;
+}
+
+.leaderBadge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.18);
+  color: #34D399;
+}
+
+.scoreValue {
+  font-size: 3rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  margin: 0.75rem 0;
+}
+
+/* Quote Card */
+.quotePreview {
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.quoteBody {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 0.5rem 0 1rem;
+}
+
+.quoteAuthor {
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* Lucky Card */
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--spacing-md);
+}
+
+.flipCard {
+  min-height: 160px;
+  padding: var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.18), rgba(24, 24, 27, 0.92));
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease, background 0.2s ease;
+}
+
+.flipCard:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-accent);
+}
+
+.flipCardOpen {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.16), rgba(24, 24, 27, 0.96));
+  border-color: #34D399;
+}
+
+.flipCardFace {
+  line-height: 1.5;
+}
+
+/* HanLingo */
+.flashcard {
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl) var(--spacing-xl);
+  text-align: center;
+}
+
+.hanziText {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 700;
+  margin: 0.65rem 0 0.35rem;
+}
+
+.pinyinText {
+  font-size: 1.1rem;
+  color: var(--color-accent);
+  margin-bottom: 0.65rem;
+}
+
+/* Pillary */
+.doseRow {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border-strong);
+  background: rgba(9, 9, 11, 0.7);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.doseRow[aria-pressed='true'] {
+  border-color: #34D399;
+  background: rgba(52, 211, 153, 0.1);
+}
+
+.doseBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.adherenceCard {
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-2xl);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.adherencePct {
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: #34D399;
+  line-height: 1.1;
+  margin-bottom: 0.4rem;
+}
+
 @media (max-width: 820px) {
   .faqGrid {
     grid-template-columns: 1fr;

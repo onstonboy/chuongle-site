@@ -15,5 +15,11 @@ features:
   - Device mockup studio — real device frames in one tap
   - Scroll-stitch long captures with edge tolerance
   - One-tap markup and crisp exports, fully on-device
+screenshots:
+  - /images/shotx/01_annotate.png
+  - /images/shotx/02_mockups.png
+  - /images/shotx/03_templates.png
+  - /images/shotx/04_stitch.png
+  - /images/shotx/05_text.png
 id: shotx
 ---

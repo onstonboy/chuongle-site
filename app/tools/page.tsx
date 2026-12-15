@@ -13,7 +13,7 @@ const TOOLS_OG_IMAGE = absoluteUrl('/opengraph-image');
 export const metadata: Metadata = {
   title: 'Free Privacy-First Web Tools',
   description:
-    'Free on-device browser tools by CDev: Subscription Receipt generator, Blur Screenshot redactor, LED Banner, Secret Slang cipher, and Lucky Spin Wheel. Zero uploads, zero sign-up.',
+    'Fifteen free on-device browser tools by CDev: Subscription Receipt, Blur Screenshot (ShotX), LED Banner, Secret Slang, Spin Wheel, Metro Focus, Scoreboard, Quote Card, Lucky Card, HanLingo, Baby Timer, Dose Check, AI Caption, ASO Checker, and Media Link Inspector.',
   keywords: [
     'privacy-first web tools',
     'blur screenshot online without upload',
@@ -60,7 +60,7 @@ const TOOL_FAQS: ToolFaqItem[] = [
   {
     question: 'How do I blur sensitive info in a screenshot without uploading it?',
     answer:
-      'Open the Blur Screenshot tab, paste a screenshot with Ctrl/Cmd + V or upload an image, then drag rectangles over emails, phone numbers, or API keys. Click Download Redacted PNG to save the clean image locally. For automatic OCR text detection, use our MaskShot app.',
+      'Open the Blur & Redact tab, paste a screenshot with Ctrl/Cmd + V or upload an image, then drag rectangles over emails, phone numbers, or API keys. Click Download Redacted PNG to save the clean image locally. For device mockups, scroll stitching, and auto blur, use our ShotX app.',
   },
   {
     question: 'How does the Subscription Receipt & Burn Check work?',
@@ -68,9 +68,9 @@ const TOOL_FAQS: ToolFaqItem[] = [
       'Select your recurring services or add custom monthly charges to calculate your monthly, yearly, and 5-year subscription spend without linking any bank account. You can export the itemized summary as a thermal receipt PNG or track bills long-term in Subkit.',
   },
   {
-    question: 'What is the difference between these web tools and CDev mobile apps?',
+    question: 'What is the difference between these web tools and CDev mobile or macOS apps?',
     answer:
-      'The web tools are fast, zero-install browser teasers for quick one-off tasks. CDev native iOS and Android apps (Subkit, MaskShot, LED Board, Morsey, Lucky Wheel) add offline persistence, home screen widgets, share-sheet extensions, and custom presets.',
+      'The web tools are fast, zero-install browser teasers for quick one-off tasks. CDev native iOS, Android, and macOS apps (Subkit, ShotX, LED Board, Morsey, Lucky Wheel, Metro Habit, Score Counter, Daily Quote, Lucky Card, HanLingo, PumBaby, Pillary, AI Caption, Polaris, and Pouch) add offline persistence, widgets, share-sheet extensions, and full native workflows.',
   },
 ];
 
@@ -100,10 +100,20 @@ export default async function ToolsPage() {
 
   const apps = {
     subkit: toPromoApp(projects, 'subkit', 'Subkit', 'Private subscription tracker'),
-    maskshot: toPromoApp(projects, 'maskshot', 'MaskShot', 'On-device screenshot redaction'),
+    shotx: toPromoApp(projects, 'shotx', 'ShotX', 'The mobile screenshot studio for creators'),
     'led-board': toPromoApp(projects, 'led-board', 'LED Board', 'Custom LED scrolling display'),
     morsey: toPromoApp(projects, 'morsey', 'Morsey', 'Secret slang & private cipher'),
     'lucky-wheel': toPromoApp(projects, 'lucky-wheel', 'Lucky Wheel', 'Fair party spin wheel'),
+    'metro-habit': toPromoApp(projects, 'metro-habit', 'Metro Habit Tracker', 'Distraction-free Metro UI habit tracker'),
+    'score-counter': toPromoApp(projects, 'score-counter', 'Score Counter', 'Game and tournament score tracker'),
+    'daily-quote': toPromoApp(projects, 'daily-quote', 'Daily Quote', 'Daily motivation and spiritual wisdom'),
+    'lucky-card': toPromoApp(projects, 'lucky-card', 'Lucky Card', 'Mystery card draw and party prompts'),
+    hanlingo: toPromoApp(projects, 'hanlingo', 'HanLingo', 'Learn Mandarin through classic stories'),
+    pumbaby: toPromoApp(projects, 'pumbaby', 'PumBaby', '2-second local-first baby tracker'),
+    pillary: toPromoApp(projects, 'pillary', 'Pillary', 'Calm medication reminders & adherence'),
+    'ai-caption': toPromoApp(projects, 'ai-caption', 'AI Caption', 'Gemini AI photo caption generator'),
+    polaris: toPromoApp(projects, 'polaris', 'Polaris', 'Native macOS App Store Optimization'),
+    pouch: toPromoApp(projects, 'pouch', 'Pouch', 'Save videos and photos on macOS'),
   };
 
   return (
