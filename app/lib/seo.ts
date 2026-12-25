@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import type { FaqItem } from './app-faqs';
 import { SITE } from './site';
+import { TOOLS_CATALOG, type ToolCatalogItem } from './tools-catalog';
 import type { Project } from './types';
 
 export const SITE_TITLE = `${SITE.name} — Independent Mobile Apps`;
@@ -73,6 +75,15 @@ export function buildRootMetadata(): Metadata {
 
 export function buildAppJsonLd(project: Project): Record<string, unknown> {
   const isMacos = project.category === 'macos';
+  const operatingSystem = isMacos
+    ? 'macOS'
+    : project.appStoreId && project.playStoreId
+      ? 'iOS, Android'
+      : project.appStoreId
+        ? 'iOS'
+        : project.playStoreId
+          ? 'Android'
+          : 'iOS, Android';
   const sameAs = [
     project.landingPageUrl,
     ...(project.appStoreId
@@ -93,13 +104,16 @@ export function buildAppJsonLd(project: Project): Record<string, unknown> {
       ? project.imageUrl
       : absoluteUrl(project.imageUrl),
     applicationCategory: isMacos ? 'DesktopApplication' : 'MobileApplication',
-    operatingSystem: isMacos ? 'macOS' : 'iOS, Android',
+    operatingSystem,
     author: { '@id': `${SITE.url}/#organization` },
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
     },
+    ...(project.features.length > 0
+      ? { featureList: project.features }
+      : {}),
     ...(project.rating && project.ratingCount
       ? {
           aggregateRating: {
@@ -112,7 +126,25 @@ export function buildAppJsonLd(project: Project): Record<string, unknown> {
   };
 }
 
-export function buildAppPageJsonLd(project: Project): Record<string, unknown> {
+export function buildAppPageJsonLd(
+  project: Project,
+  faqs: FaqItem[] = []
+): Record<string, unknown> {
+  const faqPage =
+    faqs.length > 0
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -140,11 +172,15 @@ export function buildAppPageJsonLd(project: Project): Record<string, unknown> {
           },
         ],
       },
+      ...(faqPage ? [faqPage] : []),
     ],
   };
 }
 
-export function buildHomeJsonLd(projects: Project[]): Record<string, unknown>[] {
+export function buildHomeJsonLd(
+  projects: Project[],
+  faqs: FaqItem[] = []
+): Record<string, unknown>[] {
   const organization = {
     '@type': 'Organization',
     '@id': `${SITE.url}/#organization`,
@@ -200,128 +236,105 @@ export function buildHomeJsonLd(projects: Project[]): Record<string, unknown>[] 
         }
       : null;
 
+  const faqPage =
+    faqs.length > 0
+      ? {
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.question,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.answer,
+            },
+          })),
+        }
+      : null;
+
   return [
     {
       '@context': 'https://schema.org',
-      '@graph': [organization, website, person, ...(itemList ? [itemList] : [])],
+      '@graph': [
+        organization,
+        website,
+        person,
+        ...(itemList ? [itemList] : []),
+        ...(faqPage ? [faqPage] : []),
+      ],
     },
   ];
 }
 
-export interface ToolFaqItem {
-  question: string;
-  answer: string;
+export type ToolFaqItem = FaqItem;
+
+export function buildSingleToolJsonLd(
+  tool: ToolCatalogItem
+): Record<string, unknown>[] {
+  const toolUrl = absoluteUrl(`/tools/${tool.slug}`);
+
+  const webApp = {
+    '@type': 'WebApplication',
+    '@id': `${toolUrl}#webapp`,
+    name: tool.name,
+    url: toolUrl,
+    description: tool.description,
+    applicationCategory: tool.schemaCategory,
+    operatingSystem: 'Any (Web Browser)',
+    browserRequirements: 'Requires HTML5 Canvas and JavaScript',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD',
+    },
+    author: { '@id': `${SITE.url}/#organization` },
+    isPartOf: { '@id': `${SITE.url}/#website` },
+  };
+
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: SITE.name,
+        item: SITE.url,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Free Web Tools',
+        item: absoluteUrl('/tools'),
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: tool.name,
+        item: toolUrl,
+      },
+    ],
+  };
+
+  const faqPage = {
+    '@type': 'FAQPage',
+    mainEntity: tool.faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
+  };
+
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@graph': [webApp, breadcrumb, faqPage],
+    },
+  ];
 }
 
 export function buildToolsJsonLd(faqs: ToolFaqItem[]): Record<string, unknown>[] {
-  const tools = [
-    {
-      name: 'Subscription Receipt & Burn Calculator',
-      url: absoluteUrl('/tools#receipt'),
-      description:
-        'Calculate monthly, yearly, and 5-year recurring subscription costs and export a shareable thermal receipt PNG without bank linking.',
-      category: 'FinanceApplication',
-    },
-    {
-      name: 'Blur & Redact Screenshot Tool',
-      url: absoluteUrl('/tools#redact'),
-      description:
-        'Blur or blackout sensitive text, emails, and API keys in screenshots 100% locally in your browser with zero server uploads.',
-      category: 'UtilitiesApplication',
-    },
-    {
-      name: 'LED Scrolling Banner',
-      url: absoluteUrl('/tools#led'),
-      description:
-        'Turn any phone, tablet, or laptop screen into a fullscreen glowing LED marquee sign for concerts, events, and pickups.',
-      category: 'UtilitiesApplication',
-    },
-    {
-      name: 'Secret Slang & Cipher Converter',
-      url: absoluteUrl('/tools#slang'),
-      description:
-        'Convert plain text into 2004 teencode, Morse code, or passphrase-locked ciphers directly in your browser.',
-      category: 'UtilitiesApplication',
-    },
-    {
-      name: 'Lucky Spin Wheel',
-      url: absoluteUrl('/tools#wheel'),
-      description:
-        'Customizable browser decision wheel for party games, lunch picks, and team raffles.',
-      category: 'GameApplication',
-    },
-    {
-      name: 'Metro Focus Timer & Habit Tiles',
-      url: absoluteUrl('/tools#habit'),
-      description:
-        'Distraction-free focus timer with a 28-day interactive habit tile matrix.',
-      category: 'ProductivityApplication',
-    },
-    {
-      name: 'Live Game Scoreboard',
-      url: absoluteUrl('/tools#score'),
-      description:
-        'Multi-player scoreboard for board games, card nights, and casual matches.',
-      category: 'GameApplication',
-    },
-    {
-      name: 'Daily Quote Card Studio',
-      url: absoluteUrl('/tools#quote'),
-      description:
-        'Generate and download 1080x1080 social quote cards in your browser.',
-      category: 'DesignApplication',
-    },
-    {
-      name: 'Lucky Card Draw',
-      url: absoluteUrl('/tools#card'),
-      description:
-        'Interactive mystery card draw for daily fortunes and party icebreakers.',
-      category: 'GameApplication',
-    },
-    {
-      name: 'Mandarin Story Flashcards (HanLingo)',
-      url: absoluteUrl('/tools#hanlingo'),
-      description:
-        'Practice Mandarin phrases and classic quotes with slow-speed pronunciation.',
-      category: 'EducationalApplication',
-    },
-    {
-      name: '2-Second Baby Feed & Nap Timer',
-      url: absoluteUrl('/tools#baby'),
-      description:
-        'One-handed feeding and nap timer for parents right in the browser.',
-      category: 'HealthApplication',
-    },
-    {
-      name: 'Daily Dose Checklist',
-      url: absoluteUrl('/tools#pill'),
-      description:
-        'Single-day medication and vitamin checklist with live adherence percentage.',
-      category: 'HealthApplication',
-    },
-    {
-      name: 'Social Caption & Hashtag Styler',
-      url: absoluteUrl('/tools#caption'),
-      description:
-        'Generate mood-matched social captions and hashtag packs.',
-      category: 'SocialNetworkingApplication',
-    },
-    {
-      name: 'App Store Metadata & Keyword Checker',
-      url: absoluteUrl('/tools#aso'),
-      description:
-        'Lint iOS App Store title, subtitle, and keyword field character limits and duplicates.',
-      category: 'DeveloperApplication',
-    },
-    {
-      name: 'Media Link & Format Inspector',
-      url: absoluteUrl('/tools#pouch'),
-      description:
-        'Inspect public media URLs and preview desktop extraction formats for Pouch on macOS.',
-      category: 'UtilitiesApplication',
-    },
-  ];
-
   const breadcrumb = {
     '@type': 'BreadcrumbList',
     itemListElement: [
@@ -355,16 +368,16 @@ export function buildToolsJsonLd(faqs: ToolFaqItem[]): Record<string, unknown>[]
   const toolList = {
     '@type': 'ItemList',
     name: 'CDev Free Privacy-First Web Tools',
-    numberOfItems: tools.length,
-    itemListElement: tools.map((tool, index) => ({
+    numberOfItems: TOOLS_CATALOG.length,
+    itemListElement: TOOLS_CATALOG.map((tool, index) => ({
       '@type': 'ListItem',
       position: index + 1,
       item: {
         '@type': 'WebApplication',
         name: tool.name,
-        url: tool.url,
+        url: absoluteUrl(`/tools/${tool.slug}`),
         description: tool.description,
-        applicationCategory: tool.category,
+        applicationCategory: tool.schemaCategory,
         operatingSystem: 'Any (Web Browser)',
         browserRequirements: 'Requires HTML5 Canvas and JavaScript',
         offers: {

@@ -1,4 +1,5 @@
 import SectionHeader from '@/app/components/ui/SectionHeader';
+import { HOME_FAQS } from '@/app/lib/app-faqs';
 import { SITE } from '@/app/lib/site';
 import styles from './About.module.css';
 
@@ -67,6 +68,20 @@ export default function About() {
                 Google Play
               </a>
             </div>
+          </div>
+        </div>
+
+        <div className={styles.faqSection} aria-labelledby="home-faq-heading">
+          <h3 id="home-faq-heading" className={styles.subheading}>
+            Frequently asked questions
+          </h3>
+          <div className={styles.faqGrid}>
+            {HOME_FAQS.map((faq) => (
+              <article key={faq.question} className={styles.faqCard}>
+                <h4 className={styles.faqQuestion}>{faq.question}</h4>
+                <p className={styles.faqAnswer}>{faq.answer}</p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

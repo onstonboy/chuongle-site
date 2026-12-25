@@ -7,6 +7,7 @@ import About from '@/app/components/sections/About';
 import StatsCounter from '@/app/components/features/StatsCounter';
 import StatsBoundary from '@/app/components/ui/StatsBoundary';
 import JsonLd from '@/app/components/seo/JsonLd';
+import { HOME_FAQS } from '@/app/lib/app-faqs';
 import { getProjects } from '@/app/lib/projects';
 import { getAppReviews } from '@/app/lib/reviews';
 import {
@@ -46,7 +47,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <JsonLd data={buildHomeJsonLd(projects)} />
+      <JsonLd data={buildHomeJsonLd(projects, HOME_FAQS)} />
       <Hero
         projectIcons={projects.map((project) => ({
           id: project.id,

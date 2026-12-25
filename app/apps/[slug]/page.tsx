@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { FaApple, FaGooglePlay, FaStar } from 'react-icons/fa';
 import { FiArrowLeft, FiExternalLink } from 'react-icons/fi';
 import JsonLd from '@/app/components/seo/JsonLd';
+import { getAppGeoProfile } from '@/app/lib/app-faqs';
 import { formatDownloads, formatRating } from '@/app/lib/format-metrics';
 import { getProjectBySlug, getProjects } from '@/app/lib/projects';
 import { absoluteUrl, buildAppPageJsonLd } from '@/app/lib/seo';
@@ -73,11 +74,12 @@ export default async function AppPage({ params }: AppPageProps) {
   const downloadsLabel = formatDownloads(project.downloads ?? 0);
   const ratingLabel = formatRating(project.rating ?? 0);
   const isMacos = project.category === 'macos';
+  const geo = getAppGeoProfile(project);
 
   return (
     <>
-      <JsonLd data={buildAppPageJsonLd(project)} />
-      <main className={styles.page}>
+      <JsonLd data={buildAppPageJsonLd(project, geo.faqs)} />
+      <div className={styles.page}>
         <div className={styles.container}>
           <Link href="/#projects" className={styles.back}>
             <FiArrowLeft aria-hidden="true" />
@@ -189,6 +191,16 @@ export default async function AppPage({ params }: AppPageProps) {
             </a>
           </div>
 
+          <section className={styles.summaryBox} aria-label={`About ${project.name}`}>
+            <p className={styles.summaryText}>{geo.quickSummary}</p>
+            {geo.companionTool && (
+              <Link href={geo.companionTool.href} className={styles.companionLink}>
+                <span>{geo.companionTool.label}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            )}
+          </section>
+
           {project.description && (
             <p className={styles.description}>{project.description}</p>
           )}
@@ -242,8 +254,27 @@ export default async function AppPage({ params }: AppPageProps) {
               </section>
             )}
           </div>
+
+          {geo.faqs.length > 0 && (
+            <section
+              className={styles.faqSection}
+              aria-labelledby="app-faq-heading"
+            >
+              <h2 id="app-faq-heading" className={styles.faqTitle}>
+                Frequently Asked Questions about {project.name}
+              </h2>
+              <div className={styles.faqGrid}>
+                {geo.faqs.map((faq) => (
+                  <article key={faq.question} className={styles.faqItem}>
+                    <h3 className={styles.faqQuestion}>{faq.question}</h3>
+                    <p className={styles.faqAnswer}>{faq.answer}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
-      </main>
+      </div>
     </>
   );
 }

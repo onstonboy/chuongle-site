@@ -37,4 +37,4 @@
 
 - **On-Device First**: Utilities like MaskShot, ShotX, Subkit, Morsey, Metro Habit Tracker, and Pouch process data locally on-device with zero mandatory cloud accounts.
 - **No Unnecessary Subscriptions**: Many CDev apps are free or offer transparent one-time lifetime options.
-- **Browser Companions**: Every major CDev product has a free, zero-upload browser companion tool at https://chuongle.dev/tools.
+- **Browser Companions**: Every major CDev product has a free, zero-upload standalone browser companion page under https://chuongle.dev/tools (for example, `/tools/blur-screenshot`, `/tools/subscription-receipt`, `/tools/led-banner`, `/tools/aso-checker`, and `/tools/metro-focus`).
