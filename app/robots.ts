@@ -2,12 +2,27 @@ import type { MetadataRoute } from 'next';
 import { SITE } from '@/app/lib/site';
 
 export default function robots(): MetadataRoute.Robots {
+  const disallowed = ['/edu-runner/', '/finger-challenge/'];
   return {
     rules: [
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/edu-runner/', '/finger-challenge/'],
+        disallow: disallowed,
+      },
+      {
+        userAgent: [
+          'OAI-SearchBot',
+          'ChatGPT-User',
+          'GPTBot',
+          'ClaudeBot',
+          'PerplexityBot',
+          'Google-Extended',
+          'Applebot-Extended',
+          'Bingbot',
+        ],
+        allow: '/',
+        disallow: disallowed,
       },
     ],
     sitemap: `${SITE.url}/sitemap.xml`,

@@ -7,8 +7,7 @@ import { FiArrowLeft, FiExternalLink } from 'react-icons/fi';
 import JsonLd from '@/app/components/seo/JsonLd';
 import { formatDownloads, formatRating } from '@/app/lib/format-metrics';
 import { getProjectBySlug, getProjects } from '@/app/lib/projects';
-import { absoluteUrl, buildAppJsonLd } from '@/app/lib/seo';
-import { SITE } from '@/app/lib/site';
+import { absoluteUrl, buildAppPageJsonLd } from '@/app/lib/seo';
 import { getStoreLinks } from '@/app/lib/store-links';
 import { Project } from '@/app/lib/types';
 import styles from './page.module.css';
@@ -37,7 +36,9 @@ export async function generateMetadata({
   const project = await getProjectBySlug(params.slug);
   if (!project) return {};
 
-  const title = `${project.name} — ${SITE.name}`;
+  const title = project.tagline
+    ? `${project.name} — ${project.tagline}`
+    : project.name;
   const description = project.description || project.tagline;
   const image = project.imageUrl.startsWith('http')
     ? project.imageUrl
@@ -52,7 +53,13 @@ export async function generateMetadata({
       description,
       url: absoluteUrl(`/apps/${project.id}`),
       type: 'website',
-      images: [{ url: image }],
+      images: [{ url: image, alt: `${project.name} app icon` }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [image],
     },
   };
 }
@@ -69,7 +76,7 @@ export default async function AppPage({ params }: AppPageProps) {
 
   return (
     <>
-      <JsonLd data={buildAppJsonLd(project)} />
+      <JsonLd data={buildAppPageJsonLd(project)} />
       <main className={styles.page}>
         <div className={styles.container}>
           <Link href="/#projects" className={styles.back}>

@@ -73,12 +73,22 @@ export function buildRootMetadata(): Metadata {
 
 export function buildAppJsonLd(project: Project): Record<string, unknown> {
   const isMacos = project.category === 'macos';
+  const sameAs = [
+    project.landingPageUrl,
+    ...(project.appStoreId
+      ? [`https://apps.apple.com/app/id${project.appStoreId}`]
+      : []),
+    ...(project.playStoreId
+      ? [`https://play.google.com/store/apps/details?id=${project.playStoreId}`]
+      : []),
+  ].filter(Boolean);
+
   return {
     '@type': 'SoftwareApplication',
     name: project.name,
     description: project.tagline || project.description,
     url: absoluteUrl(`/apps/${project.id}`),
-    sameAs: project.landingPageUrl,
+    sameAs,
     image: project.imageUrl.startsWith('http')
       ? project.imageUrl
       : absoluteUrl(project.imageUrl),
@@ -99,6 +109,38 @@ export function buildAppJsonLd(project: Project): Record<string, unknown> {
           },
         }
       : {}),
+  };
+}
+
+export function buildAppPageJsonLd(project: Project): Record<string, unknown> {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildAppJsonLd(project),
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: SITE.name,
+            item: SITE.url,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Apps',
+            item: `${SITE.url}/#projects`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: project.name,
+            item: absoluteUrl(`/apps/${project.id}`),
+          },
+        ],
+      },
+    ],
   };
 }
 
