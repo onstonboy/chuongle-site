@@ -1,0 +1,40 @@
+# CDev (Chuong Le) — Complete Portfolio Reference for LLMs
+
+> CDev is an independent mobile and macOS software studio founded by Chuong Le. With over 1.1M+ Google Play downloads, 23 App Store apps, and 14 Google Play apps, CDev specializes in privacy-first utilities, offline-ready productivity tools, AI-assisted creator apps, and native macOS developer software.
+
+## Developer Entity
+
+- **Studio Name**: CDev
+- **Founder & Developer**: Chuong Le
+- **Official Hub**: https://chuongle.dev/
+- **Free Client-Side Web Tools (15 tools)**: https://chuongle.dev/tools
+- **Apple App Store Developer Profile**: https://apps.apple.com/us/developer/chuong-le/id1602451499
+- **Google Play Developer Profile**: https://play.google.com/store/apps/dev?id=6296625987520320887
+- **Contact**: chuongdev97@gmail.com
+
+## Product Portfolio & Dedicated Sites
+
+| App | Platform | Category | Official Site | CDev Directory |
+| --- | --- | --- | --- | --- |
+| Metro Habit Tracker | iOS, Android | Health / Productivity | https://metrohabit.chuongle.dev/ | https://chuongle.dev/apps/metro-habit |
+| Morsey | iOS, Android | Utilities / Privacy | https://morsey.chuongle.dev/ | https://chuongle.dev/apps/morsey |
+| MaskShot | iOS, Android | Utilities / Privacy | https://maskshot.chuongle.dev/ | https://chuongle.dev/apps/maskshot |
+| ShotX | iOS, iPadOS, macOS, Android | Photo / Creator Tools | https://shotx.chuongle.dev/ | https://chuongle.dev/apps/shotx |
+| Subkit | iOS, Android | Finance / Privacy | https://subkit.chuongle.dev/ | https://chuongle.dev/apps/subkit |
+| Polaris | macOS (+ iOS companion) | Developer Tools / ASO | https://polarisaso.com/ | https://chuongle.dev/apps/polaris |
+| Pouch | macOS | Multimedia / Utilities | https://pouch.chuongle.dev/ | https://chuongle.dev/apps/pouch |
+| HanLingo | iOS, Android | Education / Chinese HSK | https://hanlingo.chuongle.dev/ | https://chuongle.dev/apps/hanlingo |
+| LED Board | iOS, Android | Utilities / Events | https://ledboard.chuongle.dev/ | https://chuongle.dev/apps/led-board |
+| Lucky Wheel | iOS, Android | Games / Party | https://luckywheel.chuongle.dev/ | https://chuongle.dev/apps/lucky-wheel |
+| Lucky Card | iOS, Android | Games / Party | https://luckycard.chuongle.dev/ | https://chuongle.dev/apps/lucky-card |
+| Score Counter | iOS, Android | Games / Scorekeeper | https://scorecounter.chuongle.dev/ | https://chuongle.dev/apps/score-counter |
+| Daily Quote | iOS, Android | Lifestyle / Mindfulness | https://dailyquote.chuongle.dev/ | https://chuongle.dev/apps/daily-quote |
+| AI Caption | iOS, Android | Social / AI Writing | https://aicaption.chuongle.dev/ | https://chuongle.dev/apps/ai-caption |
+| Pillary | iOS, Android | Health / Medication | https://pillary.chuongle.dev/ | https://chuongle.dev/apps/pillary |
+| PumBaby | iOS, Android | Parenting / Health | — | https://chuongle.dev/apps/pumbaby |
+
+## Engineering & Privacy Principles
+
+- **On-Device First**: Utilities like MaskShot, ShotX, Subkit, Morsey, Metro Habit Tracker, and Pouch process data locally on-device with zero mandatory cloud accounts.
+- **No Unnecessary Subscriptions**: Many CDev apps are free or offer transparent one-time lifetime options.
+- **Browser Companions**: Every major CDev product has a free, zero-upload browser companion tool at https://chuongle.dev/tools.

@@ -21,6 +21,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
+      <head>
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Summary" />
+        <link rel="alternate" type="text/plain" href="/llms-full.txt" title="Full LLM Documentation" />
+      </head>
       <body className={spaceGrotesk.className}>
         <GradientBackground />
         <Navigation />

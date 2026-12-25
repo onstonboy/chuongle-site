@@ -346,7 +346,7 @@ export function buildToolsJsonLd(faqs: ToolFaqItem[]): Record<string, unknown>[]
     url: absoluteUrl('/tools'),
     name: `Free Privacy-First Web Tools · ${SITE.name}`,
     description:
-      'Five free on-device browser tools by CDev: Subscription Receipt, Blur Screenshot, LED Banner, Secret Slang, and Lucky Spin Wheel.',
+      'Fifteen free on-device browser tools by CDev: Subscription Receipt, Blur Screenshot, LED Banner, Secret Slang, Lucky Spin Wheel, Metro Focus Timer, Scoreboard, Quote Card Studio, Lucky Card Draw, HanLingo Flashcards, Baby Timer, Pill Checklist, Caption Styler, ASO Checker, and Media Link Inspector.',
     isPartOf: { '@id': `${SITE.url}/#website` },
     publisher: { '@id': `${SITE.url}/#organization` },
     inLanguage: 'en',
