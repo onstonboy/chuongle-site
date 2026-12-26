@@ -127,3 +127,8 @@
     margin-top: var(--spacing-sm);
   }
 }
+
+.logo::before { content: ''; display: inline-block; width: .8em; height: .8em; border: .22em solid #bcc2ff; border-right-color: transparent; border-radius: 50%; vertical-align: -.15em; margin-right: .4em; }
+.navigation.scrolled { background: #10111be8; box-shadow: 0 10px 26px #0002; }
+.links .cta { border-radius: 25px; }
+@media(min-width:768px) { .links { gap: clamp(16px,2.5vw,40px); } }

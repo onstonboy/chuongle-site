@@ -12,13 +12,14 @@ export default function Footer() {
         </div>
 
         <nav className={styles.nav} aria-label="Footer navigation">
-          <Link href="#projects" className={styles.link}>
+          <Link href="/#projects" className={styles.link}>
             Apps
           </Link>
-          <Link href="#about" className={styles.link}>
+          <Link href="/tools" className={styles.link}>Tools</Link>
+          <Link href="/#about" className={styles.link}>
             About
           </Link>
-          <Link href="#contact" className={styles.link}>
+          <Link href="/#contact" className={styles.link}>
             Contact
           </Link>
           <a

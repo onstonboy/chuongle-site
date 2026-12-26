@@ -397,3 +397,13 @@
     grid-template-columns: 1fr;
   }
 }
+.header { background: radial-gradient(circle at 8% 25%,#303158,#161722 55%); border-radius: 28px; padding: clamp(18px,4vw,52px); }
+.headerText { min-width: 0; overflow-wrap: anywhere; }
+.name { font-size: clamp(2rem,5vw,4.6rem); letter-spacing: -.05em; line-height: 1.06; }
+.shots { scroll-snap-type: x mandatory; padding-block: 16px; }
+.shot { scroll-snap-align: start; transition: translate .3s ease; }
+.shot:hover { translate: 0 -7px; }
+.column { padding: 24px; border-radius: 22px; background: #171823; }
+.faqGrid { grid-template-columns: 1fr; }
+.faqQuestion { cursor: pointer; }
+@media(max-width:620px) { .header { flex-direction: column; align-items: flex-start; } }

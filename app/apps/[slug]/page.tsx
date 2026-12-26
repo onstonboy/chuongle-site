@@ -265,10 +265,10 @@ export default async function AppPage({ params }: AppPageProps) {
               </h2>
               <div className={styles.faqGrid}>
                 {geo.faqs.map((faq) => (
-                  <article key={faq.question} className={styles.faqItem}>
-                    <h3 className={styles.faqQuestion}>{faq.question}</h3>
+                  <details key={faq.question} className={styles.faqItem}>
+                    <summary className={styles.faqQuestion}>{faq.question}</summary>
                     <p className={styles.faqAnswer}>{faq.answer}</p>
-                  </article>
+                  </details>
                 ))}
               </div>
             </section>

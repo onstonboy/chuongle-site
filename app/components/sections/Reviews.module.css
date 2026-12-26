@@ -76,3 +76,12 @@
     columns: 1;
   }
 }
+
+.controls { display: flex; gap: 10px; margin-bottom: 20px; }
+.controls button { width: 46px; height: 46px; border: 1px solid #ffffff45; background: transparent; border-radius: 50%; color: white; cursor: pointer; font-size: 1.25rem; }
+.controls button:hover { background: #5054bf; }
+.grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+.card { flex: 0 0 min(90%,26rem); display: flex; flex-direction: column; scroll-snap-align: start; border-radius: 22px; }
+.card:nth-child(3n+1) { background: #26284c; }
+.quote { font-size: 1.15rem; color: #f6f6ff; line-height: 1.5; }
+.meta { margin-top: auto; }

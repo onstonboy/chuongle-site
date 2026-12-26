@@ -121,3 +121,6 @@
     justify-content: center;
   }
 }
+.card { background: linear-gradient(125deg,#222540,#14141f); border-radius: 26px; }
+.heading { letter-spacing: -.04em; font-size: clamp(1.6rem,3vw,2.6rem); }
+@media(max-width:440px) { .inner { padding: 20px; } }

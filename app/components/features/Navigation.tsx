@@ -8,6 +8,7 @@ import styles from './Navigation.module.css';
 const NAV_LINKS = [
   { href: '/#projects', label: 'Apps' },
   { href: '/tools', label: 'Tools' },
+  { href: '/#reviews', label: 'Reviews' },
   { href: '/#about', label: 'About' },
   { href: '/#contact', label: 'Contact' },
 ] as const;
@@ -30,7 +31,7 @@ export default function Navigation() {
 
   return (
     <header className={`${styles.navigation} ${isScrolled ? styles.scrolled : ''}`}>
-      <nav className={styles.container}>
+      <nav aria-label="Main" className={styles.container} onKeyDown={e => { if (e.key === 'Escape') handleLinkClick(); }}>
         <Link href="/" className={styles.logo} onClick={handleLinkClick}>
           {SITE.name}
         </Link>

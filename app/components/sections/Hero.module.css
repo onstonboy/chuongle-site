@@ -161,3 +161,13 @@
 @media (prefers-reduced-motion: reduce) {
   .hero * { animation: none; transition: none; }
 }
+
+.heroWrapper {
+  min-height: min(80svh,860px);
+  background: radial-gradient(ellipse at 76% 48%, #292858, transparent 54%), radial-gradient(#ffffff12 .8px, transparent 1px) 0 0 / 22px 22px;
+}
+.headline { letter-spacing: -.065em; }
+.grid { rotate: 4deg; transition: rotate .6s cubic-bezier(.2,.8,.2,1); }
+.shelf:is(:hover,:focus-within) .grid { rotate: 0deg; }
+.shelf span { display: block; margin-top: 2rem; }
+@media(max-width:900px) { .heroWrapper { padding-block: 3rem; } }

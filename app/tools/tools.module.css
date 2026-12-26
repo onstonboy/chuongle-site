@@ -1056,3 +1056,13 @@
     padding: var(--spacing-lg);
   }
 }
+
+.page { padding-top: clamp(3rem,7vw,6rem); min-height: 100svh; }
+.hero { padding-block: 2rem; border-bottom: 1px solid #ffffff23; }
+.title { letter-spacing: -.055em; text-wrap: balance; }
+.relatedGrid { counter-reset: tool; }
+.relatedCard { counter-increment: tool; border-radius: 22px; background: #151622; }
+.relatedCard::before { content: counter(tool, decimal-leading-zero) '  ↗'; font: 14px monospace; color: #b1b8ff; display: block; margin-bottom: 16px; }
+.panelInner { background: #14151e; border-radius: 24px; }
+.tab[aria-selected=true], .chip[aria-pressed=true] { background: #c4c8ff; color: #18192a; }
+.faqItem { border-top: 1px solid #ffffff26; padding-block: 24px; }

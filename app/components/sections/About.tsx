@@ -41,6 +41,21 @@ export default function About() {
             </div>
           </div>
 
+        </div>
+
+        <div className={styles.faqSection} aria-labelledby="home-faq-heading">
+          <h3 id="home-faq-heading" className={styles.subheading}>
+            Frequently asked questions
+          </h3>
+          <div className={styles.faqGrid}>
+            {HOME_FAQS.map((faq) => (
+              <details key={faq.question} className={styles.faqCard}>
+                <summary className={styles.faqQuestion}>{faq.question}</summary>
+                <p className={styles.faqAnswer}>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+        </div>
           <div id="contact" className={styles.contactSection}>
             <h3 className={styles.subheading}>Get in touch</h3>
             <p className={styles.contactText}>
@@ -69,21 +84,6 @@ export default function About() {
               </a>
             </div>
           </div>
-        </div>
-
-        <div className={styles.faqSection} aria-labelledby="home-faq-heading">
-          <h3 id="home-faq-heading" className={styles.subheading}>
-            Frequently asked questions
-          </h3>
-          <div className={styles.faqGrid}>
-            {HOME_FAQS.map((faq) => (
-              <article key={faq.question} className={styles.faqCard}>
-                <h4 className={styles.faqQuestion}>{faq.question}</h4>
-                <p className={styles.faqAnswer}>{faq.answer}</p>
-              </article>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

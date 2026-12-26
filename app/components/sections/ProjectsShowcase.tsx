@@ -1,3 +1,6 @@
+'use client';
+
+import { useState } from 'react';
 import { Project } from '@/app/lib/types';
 import ProjectCard from '@/app/components/features/ProjectCard';
 import StoreLinksCard from '@/app/components/features/StoreLinksCard';
@@ -20,8 +23,8 @@ function ProjectGroup({ title, projects }: ProjectGroupProps) {
     <div className={styles.group}>
       <h3 className={styles.groupTitle}>{title}</h3>
       <div className={styles.grid}>
-        {projects.map((project, index) => (
-          <ProjectCard key={project.id} project={project} index={index} />
+        {projects.map((project) => (
+          <ProjectCard key={project.id} project={project} />
         ))}
       </div>
     </div>
@@ -29,18 +32,35 @@ function ProjectGroup({ title, projects }: ProjectGroupProps) {
 }
 
 export default function ProjectsShowcase({ projects }: ProjectsShowcaseProps) {
-  const mobileProjects = projects.filter((p) => p.category !== 'macos');
-  const macosProjects = projects.filter((p) => p.category === 'macos');
+  const [query, setQuery] = useState('');
+  const [platform, setPlatform] = useState('All');
+  const filtered = projects.filter(p => {
+    const matches = [p.name, p.tagline, ...p.features].join(' ').toLowerCase().includes(query.trim().toLowerCase());
+    return matches && (platform === 'All' || (platform === 'macOS' ? p.category === 'macos'
+      : platform === 'Android' ? p.playStoreId : p.appStoreId && p.category !== 'macos'));
+  });
+  const mobileProjects = filtered.filter((p) => p.category !== 'macos');
+  const macosProjects = filtered.filter((p) => p.category === 'macos');
 
   return (
     <section id="projects" className={styles.showcase}>
       <div className={styles.container}>
         <SectionHeader
-          eyebrow="Products"
-          title="Our apps"
-          description="Independent apps for iOS, Android and macOS — from privacy tools and AI-powered social content to creative utilities and developer tools."
+          eyebrow="App library"
+          title="Find your next app"
         />
-
+        <div className={styles.toolbar}>
+          <input type="search" placeholder="Search by app or feature" aria-label="Search apps" value={query} onChange={e => setQuery(e.target.value)} />
+          <div>
+            {['All', 'iOS', 'Android', 'macOS'].map(label => (
+              <button key={label} aria-pressed={platform === label} onClick={() => setPlatform(label)}>{label}</button>
+            ))}
+          </div>
+        </div>
+        <p className={styles.results} role="status">
+          {filtered.length} {filtered.length === 1 ? 'result' : 'results'}
+          {!filtered.length && <button onClick={() => { setQuery(''); setPlatform('All'); }}>Clear filters</button>}
+        </p>
         <ProjectGroup title="Mobile apps" projects={mobileProjects} />
         <ProjectGroup title="macOS" projects={macosProjects} />
 

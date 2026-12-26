@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { TOOLS_CATALOG } from '@/app/lib/tools-catalog';
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Hero from '@/app/components/sections/Hero';
@@ -61,6 +63,17 @@ export default async function HomePage() {
         </Suspense>
       </StatsBoundary>
       <ProjectsShowcase projects={projects} />
+      <section className="tool-sampler">
+        <div>
+          <h2>Try it in your browser</h2>
+          <Link href="/tools">All free tools →</Link>
+        </div>
+        <nav aria-label="Featured tools">
+          {TOOLS_CATALOG.slice(0, 5).map(tool => (
+            <Link key={tool.id} href={`/tools/${tool.slug}`}>{tool.name}<span aria-hidden="true">↗</span></Link>
+          ))}
+        </nav>
+      </section>
       <Reviews reviews={reviews} />
       <About />
     </>
